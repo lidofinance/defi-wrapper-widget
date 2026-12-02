@@ -7,28 +7,6 @@ type PausedAlertProps = {
   isPaused?: boolean;
 };
 
-export const DepositPausedAlert = ({
-  title = 'Deposit is currently unavailable',
-  isPaused,
-}: PausedAlertProps) => {
-  const { depositsPaused } = useDefiWrapper();
-  if (!(depositsPaused || isPaused)) {
-    return null;
-  }
-  return <PausedAlert title={title} />;
-};
-
-export const DepositPausedBecauseOfMintingAlert = ({
-  title = 'Deposit is currently unavailable',
-  isPaused,
-}: PausedAlertProps) => {
-  const { depositsPaused, mintingPaused } = useDefiWrapper();
-  if (!(mintingPaused || depositsPaused || isPaused)) {
-    return null;
-  }
-  return <PausedAlert title={title} />;
-};
-
 export const WithdrawalPausedAlert = ({
   title = 'Withdrawal is currently unavailable',
   isPaused,

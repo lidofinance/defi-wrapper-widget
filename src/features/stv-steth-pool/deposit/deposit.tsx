@@ -1,5 +1,5 @@
 import React from 'react';
-import { DepositPausedAlert } from '@/shared/components/paused-alert';
+import { DepositAlerts } from '@/shared/components/deposit-alerts';
 import { FormContainer } from '@/shared/hook-form/container';
 import { SubmitButton } from '@/shared/hook-form/controls';
 import { VaultDetails } from '../vault-details';
@@ -13,7 +13,7 @@ export const Deposit = () => {
   return (
     <DepositFormProvider>
       <FormContainer>
-        <DepositPausedAlert />
+        <DepositAlerts />
         <DepositInputGroup />
         <MintEstimation />
         <DepositApy />
