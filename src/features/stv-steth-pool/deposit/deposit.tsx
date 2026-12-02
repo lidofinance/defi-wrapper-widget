@@ -1,4 +1,3 @@
-import React from 'react';
 import { DepositAlerts } from '@/shared/components/deposit-alerts';
 import { FormContainer } from '@/shared/hook-form/container';
 import { SubmitButton } from '@/shared/hook-form/controls';

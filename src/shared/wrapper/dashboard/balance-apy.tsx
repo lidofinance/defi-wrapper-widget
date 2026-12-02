@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Flex, SkeletonText, Stat } from '@chakra-ui/react';
 import { FormatPercent, FormatPrice, FormatToken } from '@/shared/formatters';
 import { APYTooltip } from '@/shared/wrapper/apy-tooltip';

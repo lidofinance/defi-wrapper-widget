@@ -29,7 +29,8 @@ export default defineConfig(async ({ mode }) => {
       }),
       svgr(),
       react(),
-      sri(),
+      // Google Fonts CSS differs per user agent, so it can't carry a stable SRI hash
+      sri({ skipResources: ['https://fonts.googleapis.com/*'] }),
     ],
     server: {
       port,

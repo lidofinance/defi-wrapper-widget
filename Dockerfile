@@ -1,10 +1,13 @@
 # Stage 1: Build
-FROM node:22-alpine3.20 AS builder
+FROM node:22-alpine3.22 AS builder
 
 # Install compatibility libraries and build tools for native deps
 RUN apk add --no-cache libc6-compat python3 make g++
 
 WORKDIR /app
+
+# Type-check (vite-plugin-checker during build) needs ~2.6GB, above Node's default heap in containers
+ENV NODE_OPTIONS=--max-old-space-size=4096
 
 # Enable corepack for Yarn 4
 RUN corepack enable

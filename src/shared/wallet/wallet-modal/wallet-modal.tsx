@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { Address as AddressViem } from 'viem';
 import clsx from 'clsx';
 import { FiCopy, FiExternalLink } from 'react-icons/fi';
-import { useConnectorInfo, useDisconnect } from 'reef-knot/core-react';
+import { useConnectorInfo, useDisconnect } from 'reef-knot';
 import {
   Box,
   Button,

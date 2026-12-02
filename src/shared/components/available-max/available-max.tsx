@@ -1,4 +1,3 @@
-import React from 'react';
 import { Button, Flex, HStack, SkeletonText, Text } from '@chakra-ui/react';
 import { FormatToken } from '@/shared/formatters';
 import { Token } from '@/types/token';

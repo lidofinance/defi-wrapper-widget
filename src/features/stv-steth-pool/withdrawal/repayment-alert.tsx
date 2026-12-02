@@ -1,4 +1,3 @@
-import React from 'react';
 import { useFormContext } from 'react-hook-form';
 import { Alert, Button, List } from '@chakra-ui/react';
 import { FormatToken } from '@/shared/formatters';

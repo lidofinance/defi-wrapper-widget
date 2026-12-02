@@ -12,19 +12,24 @@
   },
   "devDependencies": {
     "@lidofinance/browser-service": "1.11.5",
-    "@lidofinance/lido-ethereum-sdk": "4.8.0",
+    "@lidofinance/lido-ethereum-sdk": "4.11.0",
     "@lidofinance/secret-guard-reporter": "1.1.0",
     "@lidofinance/wallets-testing-nodes": "1.10.0",
     "@lidofinance/wallets-testing-wallets": "1.51.1",
     "@playwright/test": "1.61.0",
     "@types/node": "^24.5.2",
     "dotenv": "^17.2.3",
-    "typescript": "^5.9.3",
-    "viem": "2.50.4",
-    "zod": "^4.3.6"
+    "typescript": "^6.0.3",
+    "viem": "2.58.8",
+    "zod": "^4.6.7"
   },
   "engines": {
     "node": ">=22"
   },
-  "packageManager": "yarn@4.9.0"
+  "packageManager": "yarn@4.9.0",
+  "resolutions": {
+    "tar": "^8.0.5",
+    "uuid": "^11.1.1",
+    "@ethersproject/providers/ws": "^8.21.0"
+  }
 }
