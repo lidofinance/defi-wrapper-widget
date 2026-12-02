@@ -15,10 +15,10 @@ import {
   DEFAULT_SIGNING_DESCRIPTION,
   useTransactionModal,
 } from '@/shared/components/transaction-modal';
-import { minBN } from '@/utils/bn';
 import { formatBalance } from '@/utils/formatBalance';
 import { tokenLabel } from '@/utils/token-label';
 import { useEarnPosition, useEarnStrategy } from '../../hooks';
+import { resolveExitRequest } from './resolve-exit-request';
 import { splitExcessLiability } from './split-excess-liability';
 
 import type { WithdrawalFormValidatedValues } from './types';
@@ -126,18 +126,26 @@ export const useWithdrawStrategy = () => {
                   publicClient,
                 });
 
-              const stethSharesToWithdraw = minBN(
-                stethSharesToWithdrawToPayForLiability +
+              const exitRequest = resolveExitRequest({
+                amount,
+                maxWithdrawableEth:
+                  positionData.totalEthToWithdrawFromStrategyVault,
+                requestedStethShares:
+                  stethSharesToWithdrawToPayForLiability +
                   stethSharesToWithdrawForExcess,
-                positionData.strategyStethSharesBalance,
-              );
+                strategyStethSharesBalance:
+                  positionData.strategyStethSharesBalance,
+                totalEarnShares:
+                  positionData.balanceInEarnShares +
+                  positionData.claimableDepositInEarnShares,
+              });
 
-              // Guard: strategyStethSharesBalance can be 0 if position is empty, producing stethSharesToWithdraw=0
-              invariant(stethSharesToWithdraw > 0, 'Nothing to process');
+              // Guard: position can be empty, producing a zero request
+              invariant(exitRequest.amount > 0n, 'Nothing to process');
 
               calls.push({
-                ...lidoEarnStrategy.encode.requestExitByWsteth([
-                  stethSharesToWithdraw,
+                ...lidoEarnStrategy.encode[exitRequest.method]([
+                  exitRequest.amount,
                   '0x',
                 ]),
                 loadingText: `Requesting ${requestedETHAmount} ${tokenLabel('ETH')} from the Lido Earn ETH`,

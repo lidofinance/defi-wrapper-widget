@@ -1,4 +1,3 @@
-import React from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { Flex } from '@chakra-ui/react';
 import { MintTokenSwitch } from '@/shared/components/mint-token-switch';

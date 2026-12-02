@@ -1,4 +1,3 @@
-import React from 'react';
 import { Presence } from '@chakra-ui/react';
 
 import { useRequests, useRewards } from '@/modules/defi-wrapper';

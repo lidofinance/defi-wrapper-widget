@@ -11,12 +11,14 @@ import { createConfig, fallback, useConnections, WagmiProvider } from 'wagmi';
 import { CHAINS } from '@lidofinance/lido-ethereum-sdk/common';
 // @ts-expect-error lido ui has old package.json
 import { CookieThemeProvider } from '@lidofinance/lido-ui';
+import { ReefKnotWalletsModal } from '@reef-knot/ui-lido-legacy';
 import {
+  getDefaultConfig,
   getDefaultWalletsModalConfig,
-  ReefKnotWalletsModal,
-} from 'reef-knot/connect-wallet-modal';
-import { getDefaultConfig, ReefKnotProvider } from 'reef-knot/core-react';
-import { WalletIdsEthereum, WalletsListEthereum } from 'reef-knot/wallets';
+  ReefKnotProvider,
+  WalletIdsEthereum,
+  WalletsListEthereum,
+} from 'reef-knot';
 import invariant from 'tiny-invariant';
 import * as WagmiChains from 'wagmi/chains';
 import {

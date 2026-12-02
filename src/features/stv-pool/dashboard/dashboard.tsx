@@ -1,4 +1,3 @@
-import React from 'react';
 import { useWrapperBalance } from '@/modules/defi-wrapper';
 import { useVaultApr } from '@/modules/vaults';
 import {

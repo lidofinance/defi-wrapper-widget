@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Flex, SkeletonText, Stat } from '@chakra-ui/react';
 import { FormatPercent, FormatPrice, FormatToken } from '@/shared/formatters';
 import { APYTooltip } from '@/shared/wrapper/apy-tooltip';
@@ -34,7 +34,7 @@ export const DashboardBalanceApy = ({
     >
       <Stat.Root width={'100%'}>
         <Stat.Label>My vault balance</Stat.Label>
-        <Stat.ValueText>
+        <Stat.ValueText data-testid="vaultBalanceValue">
           <FormatToken
             fontSize="3xl"
             isLoading={isBalanceLoading}

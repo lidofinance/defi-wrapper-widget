@@ -6,6 +6,7 @@ import z from 'zod';
 import { ASYNC_FORM_CONTEXT_TIMEOUT } from '@/consts/form';
 import {
   depositTokenSchema,
+  nonZeroDepositPreviewSchema,
   tokenAmountSchema,
 } from '@/shared/hook-form/validation';
 import { awaitWithTimeout } from '@/utils/await-with-timeout';
@@ -26,15 +27,19 @@ type DepositFormValidationSchemaParams =
 export const depositFormValidationSchema = ({
   depositToken,
   tokens,
+  pool,
 }: DepositFormValidationSchemaParams) => {
   const { balance, maxDeposit } = tokens[depositToken];
 
   return z.object({
     token: depositTokenSchema,
-    amount: tokenAmountSchema(
-      balance,
-      maxDeposit ?? undefined,
-      'Exceeds maximum deposit limit',
+    amount: nonZeroDepositPreviewSchema(
+      tokenAmountSchema(
+        balance,
+        maxDeposit ?? undefined,
+        'Exceeds maximum deposit limit',
+      ),
+      pool,
     ),
     referral: z.string().nullable(),
   });

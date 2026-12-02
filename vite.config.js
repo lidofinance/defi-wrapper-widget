@@ -9,9 +9,15 @@ export default defineConfig(async ({ mode }) => {
   mode = mode === 'production' || mode === 'development' ? '' : mode;
 
   const env = loadEnv(mode, process.cwd());
-  const base = env['VITE_BASE_URL'];
-  const port = env['VITE_PORT'] || 3017;
-  const outDir = env['VITE_OUT_DIR'] || `./dist`;
+  // Build-only configuration is read from unprefixed env vars so it never
+  // reaches the client bundle. Legacy VITE_-prefixed names are kept as
+  // fallback for backward compatibility.
+  const buildEnv = loadEnv(mode, process.cwd(), '');
+  // Note: empty-string base is meaningful (relative asset paths, relied on by
+  // the Pages deploy), so fall back on absence only — not on emptiness
+  const base = buildEnv['BASE_URL'] ?? buildEnv['VITE_BASE_URL'];
+  const port = buildEnv['PORT'] || buildEnv['VITE_PORT'] || 3017;
+  const outDir = buildEnv['OUT_DIR'] || buildEnv['VITE_OUT_DIR'] || `./dist`;
 
   return {
     base,
@@ -23,7 +29,8 @@ export default defineConfig(async ({ mode }) => {
       }),
       svgr(),
       react(),
-      sri(),
+      // Google Fonts CSS differs per user agent, so it can't carry a stable SRI hash
+      sri({ skipResources: ['https://fonts.googleapis.com/*'] }),
     ],
     server: {
       port,
