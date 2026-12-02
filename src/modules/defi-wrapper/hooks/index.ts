@@ -11,3 +11,4 @@ export * from './use-repay-rebalance-ratio';
 export * from './use-estimated-rewards';
 export * from './use-rewards';
 export * from './use-claim-rewards';
+export * from './use-deposit-availability';

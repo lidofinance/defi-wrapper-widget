@@ -1,4 +1,4 @@
-import React, { forwardRef, ReactElement, useMemo } from 'react';
+import { forwardRef, ReactElement, useMemo } from 'react';
 import {
   createListCollection,
   HStack,

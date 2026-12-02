@@ -1,5 +1,8 @@
 import { useMemo } from 'react';
-import { useVaultCapacity } from '@/modules/defi-wrapper';
+import {
+  useDepositAvailability,
+  useVaultCapacity,
+} from '@/modules/defi-wrapper';
 import {
   useDappStatus,
   useEthereumBalance,
@@ -16,18 +19,21 @@ export const useDepositFormData = () => {
   const ethBalanceQuery = useEthereumBalance();
   const wethBalanceQuery = useWethBalance();
   const vaultCapacityQuery = useVaultCapacity();
+  const depositAvailabilityQuery = useDepositAvailability();
 
   const isLoading =
     ethBalanceQuery.isLoading ||
     wethBalanceQuery.isLoading ||
-    vaultCapacityQuery.isLoading;
+    vaultCapacityQuery.isLoading ||
+    depositAvailabilityQuery.isLoading;
 
   const contextValue: DepositFormValidationAsyncContextType | undefined =
     useMemo(() => {
       if (
         ethBalanceQuery.data == undefined ||
         wethBalanceQuery.data == undefined ||
-        vaultCapacityQuery.data == undefined
+        vaultCapacityQuery.data == undefined ||
+        depositAvailabilityQuery.data == undefined
       )
         return undefined;
       return {
@@ -41,8 +47,14 @@ export const useDepositFormData = () => {
             maxDeposit: vaultCapacityQuery.data.remainingDepositCapacityEth,
           },
         },
+        pool: depositAvailabilityQuery.data,
       };
-    }, [ethBalanceQuery.data, wethBalanceQuery.data, vaultCapacityQuery.data]);
+    }, [
+      ethBalanceQuery.data,
+      wethBalanceQuery.data,
+      vaultCapacityQuery.data,
+      depositAvailabilityQuery.data,
+    ]);
   const asyncContext = useAwaiter(contextValue).awaiter;
 
   const context: DepositFormValidationContextType = useMemo(() => {

@@ -4,12 +4,7 @@ import { Flow, TransactionCallbacks } from '@/modules/web3';
 export type TransactionResponse = unknown;
 
 type TransactionModalStage =
-  | 'none'
-  | 'collection'
-  | 'signing'
-  | 'awaiting'
-  | 'success'
-  | 'error';
+  'none' | 'collection' | 'signing' | 'awaiting' | 'success' | 'error';
 
 type TransactionModalDetails = {
   actionDescriptionText: string;

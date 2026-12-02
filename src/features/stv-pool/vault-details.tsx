@@ -1,4 +1,3 @@
-import React from 'react';
 import { DashboardVaultDetails } from '@/shared/wrapper/dashboard';
 
 export const VaultDetails = () => {

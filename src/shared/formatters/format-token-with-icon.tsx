@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { Flex, FlexProps } from '@chakra-ui/react';
 import { TokenIcon } from '@/shared/components/token-icon/token-icon';
 import {

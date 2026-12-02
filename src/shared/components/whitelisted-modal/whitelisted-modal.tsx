@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { useDisconnect } from 'reef-knot/core-react';
+import { useCallback, useEffect, useState } from 'react';
+import { useDisconnect } from 'reef-knot';
 import { Box, Button, Center, Dialog, Text, VStack } from '@chakra-ui/react';
 import { useWalletWhitelisted } from '@/modules/defi-wrapper';
 import { useDappStatus } from '@/modules/web3';
