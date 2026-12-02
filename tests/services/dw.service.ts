@@ -73,7 +73,7 @@ export class DwService {
   async requestFullWithdrawal() {
     await this.withdrawalPage.clickMax();
     await this.withdrawalPage.clickSubmit();
-    // claimShares() followed by requestExitByWsteth().
+    // claimShares() followed by requestExitByShares() (full exit redeems exact Mellow shares).
     await this.confirmTransactions(2);
   }
 

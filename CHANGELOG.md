@@ -3,6 +3,7 @@
 - Improved deposit UI guardrails: deposit is blocked while the vault is in quarantine or when the deposit would receive 0 vault shares, a warning is shown when the vault has less than 0.1 ETH of assets, and all deposit alerts are merged into a single prioritized view
 - Dependency housekeeping: updated wagmi, viem, react-query, zod, reef-knot 9 , Lido SDK, react-hook-form and build tooling (vite 8, vitest 5, TypeScript 6)
 - `VITE_PORT`, `VITE_BASE_URL`, `VITE_OUT_DIR` are now `PORT`, `BASE_URL`, `OUT_DIR`. Older envs are still supported but are deprecated due to leakage to frontend bundle.
+- Fixed strategy exit request edge-case leaving dust after max withdrawal
 
 # 0.5.0
 
