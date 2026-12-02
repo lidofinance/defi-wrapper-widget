@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   type DepositAlertEntry,
   mergeDepositAlerts,
-} from './use-deposit-alerts';
+} from './merge-deposit-alerts';
 
 const alert = (key: string, blocking: boolean): DepositAlertEntry => ({
   key,

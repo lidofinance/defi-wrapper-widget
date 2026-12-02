@@ -1,21 +1,15 @@
-import type { ReactNode } from 'react';
 import { useDefiWrapper, useDepositAvailability } from '@/modules/defi-wrapper';
-
-export type DepositAlertEntry = {
-  key: string;
-  status: 'error' | 'warning';
-  // blocking alerts disable the deposit form; only the top one is shown
-  blocking: boolean;
-  title: ReactNode;
-};
-
-type MaybeAlert = DepositAlertEntry | false | null | undefined;
+import {
+  type DepositAlertEntry,
+  type MaybeDepositAlert,
+  mergeDepositAlerts,
+} from './merge-deposit-alerts';
 
 type UseDepositAlertsArgs = {
   // pool-specific pause on top of wrapper deposit pause (e.g. minting/strategy pause)
   isPaused?: boolean;
   // pool-specific alerts, merged by priority after common blocking states
-  poolAlerts?: MaybeAlert[];
+  poolAlerts?: MaybeDepositAlert[];
 };
 
 const PAUSED_ALERT: DepositAlertEntry = {
@@ -38,19 +32,6 @@ const LOW_TVL_ALERT: DepositAlertEntry = {
   blocking: false,
   title:
     'The vault has a small amount of assets and the deposit rate might be skewed',
-};
-
-// entries are in priority order; any blocking entry hides everything else
-export const mergeDepositAlerts = (candidates: MaybeAlert[]) => {
-  const entries = candidates.filter(
-    (entry): entry is DepositAlertEntry => !!entry,
-  );
-  const blockingAlert = entries.find((entry) => entry.blocking);
-
-  return {
-    isDepositBlocked: !!blockingAlert,
-    alerts: blockingAlert ? [blockingAlert] : entries,
-  };
 };
 
 /**
