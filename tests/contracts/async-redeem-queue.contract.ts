@@ -16,6 +16,12 @@ export class AsyncRedeemQueueContract {
     });
   }
 
+  async getState() {
+    const [batchIterator, batches, totalDemandAssets, totalPendingShares] =
+      await this.getContract().read.getState();
+    return { batchIterator, batches, totalDemandAssets, totalPendingShares };
+  }
+
   async handleBatches(batches: bigint, account: Account | Address) {
     const hash = await this.getContract().write.handleBatches([batches], {
       account,
