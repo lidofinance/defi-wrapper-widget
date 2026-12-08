@@ -1,6 +1,9 @@
 import { useCallback } from 'react';
 import invariant from 'tiny-invariant';
-import { useStvSteth } from '@/modules/defi-wrapper';
+import {
+  useStvSteth,
+  useCheckDepositAvailability,
+} from '@/modules/defi-wrapper';
 import { readWithReport, useReportCalls, useVault } from '@/modules/vaults';
 import {
   TransactionEntry,
@@ -56,6 +59,7 @@ export const useDepositMint = () => {
   const { onTransactionStageChange } = useTransactionModal();
 
   const prepareReportCalls = useReportCalls();
+  const checkDepositAvailability = useCheckDepositAvailability();
 
   const { sendTX, ...rest } = useSendTransaction({
     callback: onTransactionStageChange,
@@ -92,6 +96,9 @@ export const useDepositMint = () => {
             // Capacity reads are inside transactions so values are fresh at signing time,
             // not stale from button-click under AA wallet delays or network congestion.
             transactions: async () => {
+              // page may be stale since last poll: re-check quarantine / 0-stv before signing
+              await checkDepositAvailability(amount);
+
               const calls: TransactionEntry[] = [];
 
               if (token === 'WETH') {
@@ -192,6 +199,7 @@ export const useDepositMint = () => {
         activeVault?.report,
         shares,
         prepareReportCalls,
+        checkDepositAvailability,
       ],
     ),
     ...rest,

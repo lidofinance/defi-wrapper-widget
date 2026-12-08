@@ -3,7 +3,6 @@ import {
   addToAllowListViaImpersonation,
   createPool,
   ensureMellowVaultLiquidity,
-  MELLOW_VAULT_LIQUIDITY_TOP_UP,
 } from '@tests/utils';
 
 import { statePath } from './paths';
@@ -44,10 +43,7 @@ export const runGlobalSetup = (poolType: DefiWrapperTypes) => {
         browserWithWallet.ethereumNodeService,
         'poolCreator',
       );
-      await ensureMellowVaultLiquidity(
-        poolCreator,
-        MELLOW_VAULT_LIQUIDITY_TOP_UP,
-      );
+      await ensureMellowVaultLiquidity(poolCreator);
     }
   });
 };

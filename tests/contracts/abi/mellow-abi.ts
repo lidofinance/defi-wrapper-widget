@@ -131,6 +131,29 @@ export const MELLOW_REDEEM_QUEUE_ABI = [
     inputs: [{ name: 'batches', type: 'uint256' }],
     outputs: [{ name: 'counter', type: 'uint256' }],
   },
+  {
+    type: 'function',
+    name: 'getState',
+    stateMutability: 'view',
+    inputs: [],
+    outputs: [
+      { name: 'batchIterator', type: 'uint256' },
+      { name: 'batches', type: 'uint256' },
+      { name: 'totalDemandAssets', type: 'uint256' },
+      { name: 'totalPendingShares', type: 'uint256' },
+    ],
+  },
+] as const;
+
+// wstETH conversion subset.
+export const WSTETH_ABI = [
+  {
+    type: 'function',
+    name: 'getStETHByWstETH',
+    stateMutability: 'view',
+    inputs: [{ name: '_wstETHAmount', type: 'uint256' }],
+    outputs: [{ name: '', type: 'uint256' }],
+  },
 ] as const;
 
 // Single-transaction ETH to wstETH conversion.

@@ -9,8 +9,10 @@ import {
   MellowVaultContract,
   WstethReferralStakerContract,
 } from '@tests/contracts';
+import { WSTETH_ABI } from '@tests/contracts/abi/mellow-abi';
 import { getPublicClient, getTestClient } from '@tests/providers';
 
+import { MELLOW_VAULT_LIQUIDITY_HEADROOM } from './consts';
 import { ensureFunded } from './impersonation';
 
 // Queue addresses are factory immutables; deployBytes contains only this flag.
@@ -121,14 +123,29 @@ export const handleMellowBatches = async (
   );
 };
 
-// Fund the vault so an existing fork backlog cannot block the test request.
+// handleBatches processes redeem batches strictly in order and stops at the first one
+// the vault cannot cover, so an unfunded mainnet backlog leaves the test's request
+// unclaimable forever. Size the top-up from the live queue demand, not a fixed amount.
 export const ensureMellowVaultLiquidity = async (
   fromAccount: Account,
-  amountWei: bigint,
+  headroomWei = MELLOW_VAULT_LIQUIDITY_HEADROOM,
 ) => {
   const { mellow, wstethAddress, wstethReferralStakerAddress } =
     getChainConfig();
-  const { vault } = mellow;
+  const { vault, asyncRedeemQueue } = mellow;
+
+  const { totalDemandAssets } = await new AsyncRedeemQueueContract(
+    asyncRedeemQueue,
+  ).getState();
+  // demand is denominated in the queue asset (wstETH); staking takes ETH ≈ stETH
+  const demandEth = await getPublicClient().readContract({
+    address: wstethAddress,
+    abi: WSTETH_ABI,
+    functionName: 'getStETHByWstETH',
+    args: [totalDemandAssets],
+  });
+  // Bounded by Lido's daily stake limit (~150k ETH); fine for realistic backlogs.
+  const amountWei = demandEth + headroomWei;
 
   await getTestClient().setBalance({
     address: fromAccount.address,

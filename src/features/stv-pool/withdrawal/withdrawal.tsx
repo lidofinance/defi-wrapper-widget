@@ -1,4 +1,5 @@
 import { Flex, VStack } from '@chakra-ui/react';
+import { WITHDRAWAL_WAITING_TIME } from '@/consts/text';
 import { WithdrawalPausedAlert } from '@/shared/components/paused-alert';
 import { FormContainer } from '@/shared/hook-form/container';
 import { SubmitButton } from '@/shared/hook-form/controls';
@@ -8,8 +9,6 @@ import { WithdrawalFormProvider } from './withdrawal-form-context';
 import { WithdrawalInputGroup } from './withdrawal-input-group';
 
 export const Withdrawal = () => {
-  const waitingTime = '5 days';
-
   return (
     <WithdrawalFormProvider>
       <FormContainer>
@@ -19,7 +18,7 @@ export const Withdrawal = () => {
           <Flex direction="column" gap={3}>
             <WithdrawalInputGroup />
           </Flex>
-          <WaitingTime waitingTime={waitingTime} mb={6} />
+          <WaitingTime waitingTime={WITHDRAWAL_WAITING_TIME} mb={6} />
           <SubmitButton>Withdraw</SubmitButton>
         </VStack>
       </FormContainer>

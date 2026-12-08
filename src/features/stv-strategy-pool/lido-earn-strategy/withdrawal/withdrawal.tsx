@@ -1,4 +1,5 @@
 import { VStack } from '@chakra-ui/react';
+import { WITHDRAWAL_WAITING_TIME } from '@/consts/text';
 import { WithdrawalPausedAlert } from '@/shared/components/paused-alert';
 import { FormContainer } from '@/shared/hook-form/container';
 import { SubmitButton } from '@/shared/hook-form/controls';
@@ -25,7 +26,7 @@ export const Withdrawal = () => {
           <WithdrawalInputGroup />
           <PendingDepositWarning />
           <PositionHealthWarning />
-          <WaitingTime waitingTime="5 days" />
+          <WaitingTime waitingTime={WITHDRAWAL_WAITING_TIME} />
           <SubmitButton>Withdraw from Strategy</SubmitButton>
         </VStack>
       </FormContainer>
