@@ -1,14 +1,15 @@
 import React, { createContext, useCallback, useContext, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import invariant from 'tiny-invariant';
-import { useInvalidateWrapper, useStvStrategy } from '@/modules/defi-wrapper';
+import { useInvalidateWrapper } from '@/modules/defi-wrapper';
 import { useWalletWhitelisted } from '@/modules/defi-wrapper/hooks/use-wallet-whitelisted';
 import { useDappStatus } from '@/modules/web3';
+import { useDepositAlerts } from '@/shared/components/deposit-alerts';
 import { FormController } from '@/shared/hook-form/form-controller';
 import { useQueryParamsReferralForm } from '@/shared/hooks/use-query-values-form';
 import { minBN } from '@/utils/bn';
-import { useEarnPosition } from '../../hooks';
-import { useEarnStrategy } from '../../hooks/use-earn-strategy';
+import { useEarnDepositPaused } from '../earn-deposit-alerts';
+import { useEarnDepositAlerts } from '../use-earn-deposit-alerts';
 import {
   DepositFormValidatedValues,
   DepositFormValidationContextType,
@@ -44,9 +45,12 @@ export const DepositFormProvider: React.FC<React.PropsWithChildren> = ({
   const { depositStrategy } = useDepositStrategy();
   const { context, contextValue, isLoading } = useDepositFormData();
   const { isWalletWhitelisted } = useWalletWhitelisted();
-  const { depositsPaused, mintingPaused } = useStvStrategy();
-  const { data: earnStrategy } = useEarnStrategy();
-  const { positionData } = useEarnPosition();
+  const isEarnDepositPaused = useEarnDepositPaused();
+  const earnDepositAlerts = useEarnDepositAlerts();
+  const { isDepositBlocked } = useDepositAlerts({
+    isPaused: isEarnDepositPaused,
+    poolAlerts: earnDepositAlerts,
+  });
   const formObject = useForm<
     DepositFormValues,
     DepositFormValidationContextType,
@@ -58,13 +62,7 @@ export const DepositFormProvider: React.FC<React.PropsWithChildren> = ({
       referral: null,
     },
     mode: 'onChange',
-    disabled:
-      !isDappActive ||
-      !isWalletWhitelisted ||
-      depositsPaused ||
-      mintingPaused ||
-      earnStrategy?.state.isDepositPaused ||
-      (positionData?.pendingDepositsInWsteth ?? 0n) > 0n,
+    disabled: !isDappActive || !isWalletWhitelisted || isDepositBlocked,
     context,
     resolver: DepositFormResolver,
   });

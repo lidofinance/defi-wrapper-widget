@@ -1,12 +1,10 @@
 import { useCallback } from 'react';
 import invariant from 'tiny-invariant';
-import { useStvStrategy } from '@/modules/defi-wrapper';
 import {
-  DisplayableError,
-  readWithReport,
-  useReportCalls,
-  useVault,
-} from '@/modules/vaults';
+  useStvStrategy,
+  useCheckDepositAvailability,
+} from '@/modules/defi-wrapper';
+import { readWithReport, useReportCalls, useVault } from '@/modules/vaults';
 import {
   TransactionEntry,
   useDappStatus,
@@ -37,6 +35,7 @@ export const useDepositStrategy = () => {
   const { onTransactionStageChange } = useTransactionModal();
 
   const prepareReportCalls = useReportCalls();
+  const checkDepositAvailability = useCheckDepositAvailability();
 
   const { sendTX, ...rest } = useSendTransaction({
     callback: onTransactionStageChange,
@@ -69,6 +68,9 @@ export const useDepositStrategy = () => {
             AASigningDescription: DEFAULT_SIGNING_DESCRIPTION,
             AALoadingDescription: DEFAULT_LOADING_DESCRIPTION,
             transactions: async () => {
+              // page may be stale since last poll: re-check quarantine / 0-stv before signing
+              await checkDepositAvailability(amount);
+
               const calls: TransactionEntry[] = [];
               if (token === 'WETH') {
                 calls.push({
@@ -148,6 +150,7 @@ export const useDepositStrategy = () => {
         publicClient,
         activeVault?.report,
         prepareReportCalls,
+        checkDepositAvailability,
       ],
     ),
     ...rest,

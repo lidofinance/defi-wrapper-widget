@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { tokenAmountSchema } from './zod-validation';
+import {
+  nonZeroDepositPreviewSchema,
+  tokenAmountSchema,
+  ZERO_DEPOSIT_PREVIEW_MESSAGE,
+} from './zod-validation';
 
 const ETH = 10n ** 18n;
 
@@ -62,8 +66,33 @@ describe('tokenAmountSchema', () => {
     });
 
     it('maxAmount = undefined disables extra cap', () => {
-      const result = tokenAmountSchema(10n * ETH, undefined).safeParse(10n * ETH);
+      const result = tokenAmountSchema(10n * ETH, undefined).safeParse(
+        10n * ETH,
+      );
       expect(result.success).toBe(true);
     });
+  });
+});
+
+describe('nonZeroDepositPreviewSchema', () => {
+  const STV = 10n ** 27n;
+  const schema = (totalAssets: bigint, totalSupply: bigint) =>
+    nonZeroDepositPreviewSchema(tokenAmountSchema(100n * ETH), {
+      totalAssets,
+      totalSupply,
+    });
+
+  it('passes when deposit mints shares', () => {
+    expect(schema(10n * ETH, 10n * STV).safeParse(ETH).success).toBe(true);
+  });
+
+  it('fails when pool has no assets', () => {
+    const result = schema(0n, 10n * STV).safeParse(ETH);
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0].message).toBe(ZERO_DEPOSIT_PREVIEW_MESSAGE);
+  });
+
+  it('fails when amount rounds to 0 shares', () => {
+    expect(schema(3n, 1n).safeParse(1n).success).toBe(false);
   });
 });

@@ -1,14 +1,14 @@
 import { FC, useCallback } from 'react';
-import { useConnect } from 'reef-knot/core-react';
+import { useConnectionFlow } from 'reef-knot';
 import { Button, ButtonProps } from '@chakra-ui/react';
 
 export const Connect: FC<ButtonProps> = (props) => {
   const { onClick, ...rest } = props;
-  const { connect } = useConnect();
+  const { startConnection } = useConnectionFlow();
 
   const handleClick = useCallback(() => {
-    void connect();
-  }, [connect]);
+    void startConnection();
+  }, [startConnection]);
 
   return (
     <Button onClick={handleClick} data-testid="connectBtn" {...rest}>

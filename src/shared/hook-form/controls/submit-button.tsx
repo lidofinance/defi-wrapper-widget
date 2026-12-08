@@ -1,6 +1,6 @@
 import { MouseEvent, useCallback, useMemo } from 'react';
 import { useFormState } from 'react-hook-form';
-import { useConnect } from 'reef-knot/core-react';
+import { useConnectionFlow } from 'reef-knot';
 import { Button } from '@chakra-ui/react';
 import { useUserConfig } from '@/config/user-config/hooks';
 import { useWalletWhitelisted } from '@/modules/defi-wrapper/hooks/use-wallet-whitelisted';
@@ -13,7 +13,7 @@ export const SubmitButton = ({
   children,
   isLoading,
 }: React.PropsWithChildren & SubmitButtonProps) => {
-  const { connect } = useConnect();
+  const { startConnection } = useConnectionFlow();
 
   const { defaultChain } = useUserConfig();
   const {
@@ -55,13 +55,13 @@ export const SubmitButton = ({
 
   const handleClick = useCallback(
     (e: MouseEvent<HTMLButtonElement>) => {
-      if (shouldConnectWallet && connect) {
+      if (shouldConnectWallet && startConnection) {
         e.preventDefault();
         e.stopPropagation();
-        void connect();
+        void startConnection();
       }
     },
-    [connect, shouldConnectWallet],
+    [startConnection, shouldConnectWallet],
   );
 
   return (

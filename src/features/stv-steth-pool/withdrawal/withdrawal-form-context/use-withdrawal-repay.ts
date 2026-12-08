@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { usePublicClient } from 'wagmi';
 import invariant from 'tiny-invariant';
+import { WITHDRAWAL_REQUEST_SUCCESS_DESCRIPTION } from '@/consts/text';
 import {
   useConvert,
   useStvSteth,
@@ -124,7 +125,7 @@ export const useWithdrawalRepay = () => {
         const { success } = await withSuccess(
           sendTX({
             successText: TXText,
-            successDescription: `Request for withdrawal has been sent. You can claim your funds after the withdrawal process finished. Waiting time is approximately 7 days.`,
+            successDescription: WITHDRAWAL_REQUEST_SUCCESS_DESCRIPTION,
             flow: 'withdrawal',
             AATitleText: TXText,
             AASigningDescription: DEFAULT_SIGNING_DESCRIPTION,

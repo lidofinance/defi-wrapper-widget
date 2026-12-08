@@ -2,8 +2,10 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import invariant from 'tiny-invariant';
 import { z } from 'zod';
 
+import { ASYNC_FORM_CONTEXT_TIMEOUT } from '@/consts/form';
 import {
   depositTokenSchema,
+  nonZeroDepositPreviewSchema,
   mintTokenSchema,
   tokenAmountSchema,
 } from '@/shared/hook-form/validation';
@@ -16,7 +18,6 @@ import type {
   DepositFormValues,
 } from './types';
 import type { Resolver } from 'react-hook-form';
-import { ASYNC_FORM_CONTEXT_TIMEOUT } from '@/consts/form';
 
 type DepositFormValidationSchemaParams =
   DepositFormValidationAsyncContextType & {
@@ -26,15 +27,19 @@ type DepositFormValidationSchemaParams =
 export const depositFormValidationSchema = ({
   depositToken,
   tokens,
+  pool,
 }: DepositFormValidationSchemaParams) => {
   const { balance, maxDeposit } = tokens[depositToken];
 
   return z.object({
     token: depositTokenSchema,
-    amount: tokenAmountSchema(
-      balance,
-      maxDeposit ?? undefined,
-      'Exceeds maximum deposit limit',
+    amount: nonZeroDepositPreviewSchema(
+      tokenAmountSchema(
+        balance,
+        maxDeposit ?? undefined,
+        'Exceeds maximum deposit limit',
+      ),
+      pool,
     ),
     referral: z.string().nullable(),
     tokenToMint: mintTokenSchema,

@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { usePublicClient } from 'wagmi';
 import invariant from 'tiny-invariant';
+import { EARN_EXIT_SUCCESS_DESCRIPTION } from '@/consts/text';
 import { useStvStrategy } from '@/modules/defi-wrapper';
 import { useVault, readWithReport } from '@/modules/vaults';
 import {
@@ -15,10 +16,10 @@ import {
   DEFAULT_SIGNING_DESCRIPTION,
   useTransactionModal,
 } from '@/shared/components/transaction-modal';
-import { minBN } from '@/utils/bn';
 import { formatBalance } from '@/utils/formatBalance';
 import { tokenLabel } from '@/utils/token-label';
 import { useEarnPosition, useEarnStrategy } from '../../hooks';
+import { resolveExitRequest } from './resolve-exit-request';
 import { splitExcessLiability } from './split-excess-liability';
 
 import type { WithdrawalFormValidatedValues } from './types';
@@ -66,7 +67,7 @@ export const useWithdrawStrategy = () => {
         const { success } = await withSuccess(
           sendTX({
             successText: `${requestedETHAmount} ${tokenLabel('ETH')} has been requested`,
-            successDescription: `Lido Earn ETH will be withdrawing the requested amount for up to 5 days. After that you will be able to process your withdrawal further.`,
+            successDescription: EARN_EXIT_SUCCESS_DESCRIPTION,
             AASigningDescription: DEFAULT_SIGNING_DESCRIPTION,
             AALoadingDescription: DEFAULT_LOADING_DESCRIPTION,
             flow: 'withdrawal',
@@ -126,18 +127,26 @@ export const useWithdrawStrategy = () => {
                   publicClient,
                 });
 
-              const stethSharesToWithdraw = minBN(
-                stethSharesToWithdrawToPayForLiability +
+              const exitRequest = resolveExitRequest({
+                amount,
+                maxWithdrawableEth:
+                  positionData.totalEthToWithdrawFromStrategyVault,
+                requestedStethShares:
+                  stethSharesToWithdrawToPayForLiability +
                   stethSharesToWithdrawForExcess,
-                positionData.strategyStethSharesBalance,
-              );
+                strategyStethSharesBalance:
+                  positionData.strategyStethSharesBalance,
+                totalEarnShares:
+                  positionData.balanceInEarnShares +
+                  positionData.claimableDepositInEarnShares,
+              });
 
-              // Guard: strategyStethSharesBalance can be 0 if position is empty, producing stethSharesToWithdraw=0
-              invariant(stethSharesToWithdraw > 0, 'Nothing to process');
+              // Guard: position can be empty, producing a zero request
+              invariant(exitRequest.amount > 0n, 'Nothing to process');
 
               calls.push({
-                ...lidoEarnStrategy.encode.requestExitByWsteth([
-                  stethSharesToWithdraw,
+                ...lidoEarnStrategy.encode[exitRequest.method]([
+                  exitRequest.amount,
                   '0x',
                 ]),
                 loadingText: `Requesting ${requestedETHAmount} ${tokenLabel('ETH')} from the Lido Earn ETH`,

@@ -1,4 +1,3 @@
-import React from 'react';
 import { useWatch } from 'react-hook-form';
 import { useDappStatus, useEthUsd } from '@/modules/web3';
 import { TOKEN_OPTIONS } from '@/shared/components/amount-input';

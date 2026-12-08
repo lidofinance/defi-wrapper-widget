@@ -1,4 +1,3 @@
-import React from 'react';
 import { VStack } from '@chakra-ui/react';
 import { WithdrawalPausedAlert } from '@/shared/components/paused-alert';
 import { FormContainer } from '@/shared/hook-form/container';
