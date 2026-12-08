@@ -1,5 +1,6 @@
 import { useWatch } from 'react-hook-form';
 import { VStack } from '@chakra-ui/react';
+import { WITHDRAWAL_WAITING_TIME } from '@/consts/text';
 import { useDappStatus, useEthUsd } from '@/modules/web3';
 
 import { AmountInput, SubmitButton } from '@/shared/hook-form/controls';
@@ -38,7 +39,7 @@ export const WithdrawalInputGroup = () => {
         mb={3}
       />
       <WillRepay />
-      <WaitingTime waitingTime="5 days" />
+      <WaitingTime waitingTime={WITHDRAWAL_WAITING_TIME} />
       {isWalletConnected && (
         <PositionAfterWithdrawal
           isLoading={isPositionAfterWithdrawalLoading}

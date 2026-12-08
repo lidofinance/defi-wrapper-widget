@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { usePublicClient } from 'wagmi';
 import invariant from 'tiny-invariant';
+import { WITHDRAWAL_REQUEST_SUCCESS_DESCRIPTION } from '@/consts/text';
 import { useConvert, useStvPool } from '@/modules/defi-wrapper';
 import { useReportCalls, useVault } from '@/modules/vaults';
 import {
@@ -45,7 +46,7 @@ export const useWithdrawal = () => {
         const { success } = await withSuccess(
           sendTX({
             successText: `${requestedETHAmount} ${tokenLabel('ETH')} has been requested`,
-            successDescription: `Request for withdrawal has been sent. You can claim your funds after the withdrawal process finished. Waiting time is approximately 7 days.`,
+            successDescription: WITHDRAWAL_REQUEST_SUCCESS_DESCRIPTION,
             flow: 'withdrawal',
             AATitleText: `${requestedETHAmount} ${tokenLabel('ETH')} has been requested`,
             AASigningDescription: DEFAULT_SIGNING_DESCRIPTION,

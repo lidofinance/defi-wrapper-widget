@@ -1,4 +1,8 @@
-import { useDefiWrapper, useDepositAvailability } from '@/modules/defi-wrapper';
+import {
+  DEPOSIT_QUARANTINE_MESSAGE,
+  useDefiWrapper,
+  useDepositAvailability,
+} from '@/modules/defi-wrapper';
 import {
   type DepositAlertEntry,
   type MaybeDepositAlert,
@@ -23,7 +27,7 @@ const QUARANTINE_ALERT: DepositAlertEntry = {
   key: 'quarantine',
   status: 'warning',
   blocking: true,
-  title: 'Deposit is not available right now',
+  title: DEPOSIT_QUARANTINE_MESSAGE,
 };
 
 const LOW_TVL_ALERT: DepositAlertEntry = {

@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import invariant from 'tiny-invariant';
+import { WITHDRAWAL_CLAIM_DESCRIPTION } from '@/consts/text';
 import { useInvalidateWrapper, useStvStrategy } from '@/modules/defi-wrapper';
 import { useReportCalls } from '@/modules/vaults';
 import {
@@ -53,7 +54,7 @@ export const useProcessWithdrawal = () => {
 
         const successDescription = isHealingOnly
           ? `You have successfully repaid shares to heal your position.`
-          : `You can claim your funds after the withdrawal process finished. Waiting time is approximately 7 days.`;
+          : WITHDRAWAL_CLAIM_DESCRIPTION;
 
         const { success } = await withSuccess(
           sendTX({

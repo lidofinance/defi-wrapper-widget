@@ -1,6 +1,9 @@
 import { useCallback } from 'react';
 import invariant from 'tiny-invariant';
-import { useStvPool } from '@/modules/defi-wrapper';
+import {
+  useStvPool,
+  useCheckDepositAvailability,
+} from '@/modules/defi-wrapper';
 import { useReportCalls } from '@/modules/vaults';
 import {
   TransactionEntry,
@@ -27,6 +30,7 @@ export const useDeposit = () => {
   const { onTransactionStageChange } = useTransactionModal();
 
   const prepareReportCalls = useReportCalls();
+  const checkDepositAvailability = useCheckDepositAvailability();
 
   const { sendTX, ...rest } = useSendTransaction({
     callback: onTransactionStageChange,
@@ -48,6 +52,9 @@ export const useDeposit = () => {
             AALoadingDescription: DEFAULT_LOADING_DESCRIPTION,
             flow: 'deposit',
             transactions: async () => {
+              // page may be stale since last poll: re-check quarantine / 0-stv before signing
+              await checkDepositAvailability(amount);
+
               const calls: TransactionEntry[] = [];
               if (token === 'WETH') {
                 calls.push({
@@ -81,7 +88,15 @@ export const useDeposit = () => {
 
         return success;
       },
-      [WETH, address, prepareReportCalls, publicClient, sendTX, wrapper],
+      [
+        WETH,
+        address,
+        checkDepositAvailability,
+        prepareReportCalls,
+        publicClient,
+        sendTX,
+        wrapper,
+      ],
     ),
     ...rest,
   };

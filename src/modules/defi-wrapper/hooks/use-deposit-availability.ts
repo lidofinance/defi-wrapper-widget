@@ -1,12 +1,16 @@
-import { parseEther } from 'viem';
+import { useCallback } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import invariant from 'tiny-invariant';
 import { useVault, readWithReport } from '@/modules/vaults';
 import { useLidoSDK } from '@/modules/web3';
 import { useDefiWrapper } from '../wrapper-provider';
+import {
+  assertDepositAvailable,
+  type DepositAvailability,
+  LOW_TVL_DEPOSIT_THRESHOLD,
+} from './deposit-availability';
 
-// below this pool TVL a single deposit/rounding can noticeably move the stv rate
-export const LOW_TVL_DEPOSIT_THRESHOLD = parseEther('0.1');
+export * from './deposit-availability';
 
 /**
  * Pool/vault state that gates deposits, shared by all pool types
@@ -22,7 +26,7 @@ export const useDepositAvailability = () => {
   return useQuery({
     queryKey: [...queryKeys.state, 'deposit-availability'],
     enabled: !!wrapper && !!activeVault,
-    queryFn: async () => {
+    queryFn: async (): Promise<DepositAvailability> => {
       invariant(wrapper, '[useDepositAvailability] wrapper is required');
       invariant(activeVault, '[useDepositAvailability] vault is required');
 
@@ -44,4 +48,24 @@ export const useDepositAvailability = () => {
       };
     },
   });
+};
+
+/**
+ * Pre-flight guard for deposit tx preparation (call inside `transactions()`).
+ * The form may have been open since the last poll, so refetch availability
+ * right before signing: the query cache update also refreshes deposit alerts/blocking,
+ * and the tx is aborted with a displayable error instead of being sent.
+ * Guard only — does not change the amounts the user confirmed.
+ */
+export const useCheckDepositAvailability = () => {
+  const { refetch } = useDepositAvailability();
+
+  return useCallback(
+    async (amount: bigint) => {
+      const { data } = await refetch({ throwOnError: true });
+      invariant(data, '[useCheckDepositAvailability] availability is missing');
+      assertDepositAvailable(data, amount);
+    },
+    [refetch],
+  );
 };

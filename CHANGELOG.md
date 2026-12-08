@@ -4,6 +4,7 @@
 - Dependency housekeeping: updated wagmi, viem, react-query, zod, reef-knot 9 , Lido SDK, react-hook-form and build tooling (vite 8, vitest 5, TypeScript 6)
 - `VITE_PORT`, `VITE_BASE_URL`, `VITE_OUT_DIR` are now `PORT`, `BASE_URL`, `OUT_DIR`. Older envs are still supported but are deprecated due to leakage to frontend bundle.
 - Fixed strategy exit request edge-case leaving dust after max withdrawal
+- Default withdrawal waiting time on the forms is now ~7 days, matching the success message
 
 # 0.5.0
 
